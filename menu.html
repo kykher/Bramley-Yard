@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Menu | Bramley Yard</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+
+   
+<!-- NAVIGATION BAR -->
+<header class="navbar">
+
+    <a href="index.html" class="logo">Bramley Yard</a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="menu.html" class="active">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="reservation.html">Reservation</a>
+    </nav>
+
+</header>
+
+
+    <main class="menu-page">
+
+        <!-- MENU HEADING -->
+        <section class="menu-heading">
+
+            <h1>Our Menu</h1>
+
+            <p>
+                A selection of our signature dishes, desserts and beverages.
+            </p>
+
+        </section>
+
+
+
+<!-- MENU CATEGORIES -->
+<section class="menu-categories">
+
+    <button class="active" type="button" onclick="window.location.href='menu.html'">
+        All-Day Brunch
+    </button>
+
+    <button type="button" onclick="window.location.href='menu2.html'">
+        Main Courses
+    </button>
+
+    <button type="button" onclick="window.location.href='menu3.html'">
+        Desserts
+    </button>
+
+    <button type="button" onclick="window.location.href='menu4.html'">
+        Beverages
+    </button>
+
+</section>
+
+
+
+        <!-- ALL-DAY BRUNCH MENU -->
+        <section class="menu-list">
+
+            <!-- 1. BIG BREAKFAST -->
+            <div class="menu-item">
+
+                <div class="menu-image">
+                    <img src="images/1menubigb.png" alt="Big Breakfast">
+                </div>
+
+                <div class="menu-info">
+                    <h2>Big Breakfast</h2>
+
+                    <p>
+                        Eggs, grilled sausages, crispy bacon, sautéed mushrooms,
+                        roasted cherry tomatoes and toasted bread.
+                    </p>
+
+                    <span class="menu-price">RM28</span>
+                </div>
+
+            </div>
+
+            <!-- 2. CLASSIC EGGS BENEDICT -->
+            <div class="menu-item reverse">
+
+                <div class="menu-image">
+                    <img src="images/2menueggb.png" alt="Classic Eggs Benedict">
+                </div>
+
+                <div class="menu-info">
+                    <h2>Classic Eggs Benedict</h2>
+
+                    <p>
+                        Toasted English muffins topped with smoked ham,
+                        poached eggs and creamy hollandaise sauce.
+                    </p>
+
+                    <span class="menu-price">RM26</span>
+                </div>
+
+            </div>
+
+            <!-- 3. BUTTERMILK PANCAKES -->
+            <div class="menu-item">
+
+                <div class="menu-image">
+                    <img src="images/3menupancake.png" alt="Buttermilk Pancakes">
+                </div>
+
+                <div class="menu-info">
+                    <h2>Buttermilk Pancakes</h2>
+
+                    <p>
+                        Fluffy golden pancakes topped with fresh berries,
+                        whipped cream and maple syrup.
+                    </p>
+
+                    <span class="menu-price">RM22</span>
+                </div>
+
+            </div>
+
+            <!-- 4. TRUFFLE MUSHROOM TOAST -->
+            <div class="menu-item reverse">
+
+                <div class="menu-image">
+                    <img src="images/4menutrufflemushtoast.png" alt="Truffle Mushroom Toast">
+                </div>
+
+                <div class="menu-info">
+                    <h2>Truffle Mushroom Toast</h2>
+
+                    <p>
+                        Toasted sourdough topped with creamy truffle spread,
+                        sautéed mushrooms, parmesan and fresh herbs.
+                    </p>
+
+                    <span class="menu-price">RM26</span>
+                </div>
+
+            </div>
+
+            <!-- 5. SMOKED SALMON CROISSANT -->
+            <div class="menu-item">
+
+                <div class="menu-image">
+                    <img src="images/5menusalmoncroissant.png" alt="Smoked Salmon Croissant">
+                </div>
+
+                <div class="menu-info">
+                    <h2>Smoked Salmon Croissant</h2>
+
+                    <p>
+                        Flaky butter croissant filled with smoked salmon,
+                        herbed cream cheese, fresh arugula, red onion and capers.
+                    </p>
+
+                    <span class="menu-price">RM25</span>
+                </div>
+
+            </div>
+
+            <!-- 6. AVOCADO TOAST -->
+            <div class="menu-item reverse">
+
+                <div class="menu-image">
+                    <img src="images/6menuavocadotoast.png" alt="Avocado Toast">
+                </div>
+
+                <div class="menu-info">
+                    <h2>Avocado Toast</h2>
+
+                    <p>
+                        Toasted sourdough topped with creamy avocado,
+                        poached egg, cherry tomatoes, radish and fresh microgreens.
+                    </p>
+
+                    <span class="menu-price">RM24</span>
+                </div>
+
+            </div>
+
+            <!-- 7. FRENCH TOAST WITH BERRIES -->
+            <div class="menu-item">
+
+                <div class="menu-image">
+                    <img src="images/7menuberriestoast.png" alt="French Toast with Berries">
+                </div>
+
+                <div class="menu-info">
+                    <h2>French Toast with Berries</h2>
+
+                    <p>
+                        Golden brioche French toast topped with fresh strawberries,
+                        blueberries, whipped cream, powdered sugar and maple syrup.
+                    </p>
+
+                    <span class="menu-price">RM27</span>
+                </div>
+
+            </div>
+
+            <!-- 8. SCRAMBLED EGG & CHEESE SOURDOUGH -->
+            <div class="menu-item reverse">
+
+                <div class="menu-image">
+                    <img src="images/8menuscrambleeggsourdough.png" alt="Scrambled Egg and Cheese Sourdough">
+                </div>
+
+                <div class="menu-info">
+                    <h2>Scrambled Egg &amp; Cheese Sourdough</h2>
+
+                    <p>
+                        Toasted rustic sourdough topped with creamy scrambled eggs,
+                        melted cheese, crispy bacon, chives and fresh greens.
+                    </p>
+
+                    <span class="menu-price">RM25</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-logo">
+            <a href="index.html">Bramley Yard</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Contact Us</h3>
+
+            <p>
+                <i class="bi bi-geo-alt"></i>
+                No. 8, Jalan Kerinchi, Bangsar, 59200 Kuala Lumpur
+            </p>
+
+            <p>
+                <i class="bi bi-telephone"></i>
+                +60 1-234 5678
+            </p>
+
+            <p>
+                <i class="bi bi-envelope"></i>
+                bramleyyard@gmail.com
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Opening Hours</h3>
+            <p>Mon - Fri&nbsp;&nbsp; 8:00 AM - 10:00 PM</p>
+            <p>Sat - Sun&nbsp;&nbsp; 9:00 AM - 11:00 PM</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Follow Us</h3>
+
+            <div class="social-links">
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="TikTok">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="menu-effects.js"></script>
+
+</body>
+</html>

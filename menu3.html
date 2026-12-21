@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Desserts | Bramley Yard</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+<header class="navbar">
+
+    <a href="index.html" class="logo">Bramley Yard</a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="menu.html" class="active">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="reservation.html">Reservation</a>
+    </nav>
+
+</header>
+
+
+    <main class="menu-page">
+
+        <!-- MENU HEADING -->
+        <section class="menu-heading">
+
+            <h1>Our Menu</h1>
+
+            <p>
+                A selection of our signature dishes, desserts and beverages.
+            </p>
+
+        </section>
+
+
+        <!-- MENU CATEGORIES -->
+        <section class="menu-categories">
+
+            <button type="button" onclick="window.location.href='menu.html'">
+                All-Day Brunch
+            </button>
+
+            <button type="button" onclick="window.location.href='menu2.html'">
+                Main Courses
+            </button>
+
+            <button class="active" type="button" onclick="window.location.href='menu3.html'">
+                Desserts
+            </button>
+
+            <button type="button" onclick="window.location.href='menu4.html'">
+                Beverages
+            </button>
+
+        </section>
+
+
+        <!-- DESSERTS MENU -->
+        <section class="menu-list">
+
+
+            <!-- 1. CLASSIC TIRAMISU -->
+            <div class="menu-item">
+
+                <div class="menu-image">
+                    <img src="images/17menutiramissu.png"
+                         alt="Classic Tiramisu">
+                </div>
+
+                <div class="menu-info">
+
+                    <h2>Classic Tiramisu</h2>
+
+                    <p>
+                        Layers of coffee-soaked ladyfingers and smooth
+                        mascarpone cream, finished with a generous
+                        dusting of cocoa powder.
+                    </p>
+
+                    <span class="menu-price">RM22</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- 2. BASQUE BURNT CHEESECAKE -->
+            <div class="menu-item reverse">
+
+                <div class="menu-image">
+                    <img src="images/18menubasquecheesecake.png"
+                         alt="Basque Burnt Cheesecake">
+                </div>
+
+                <div class="menu-info">
+
+                    <h2>Basque Burnt Cheesecake</h2>
+
+                    <p>
+                        Rich and creamy cheesecake with a soft,
+                        custard-like centre and a beautifully caramelised
+                        burnt top, served with fresh berries and whipped cream.
+                    </p>
+
+                    <span class="menu-price">RM18</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- 3. LEMON CHEESECAKE -->
+            <div class="menu-item">
+
+                <div class="menu-image">
+                    <img src="images/19menulemoncheesecake.png"
+                         alt="Lemon Cheesecake">
+                </div>
+
+                <div class="menu-info">
+
+                    <h2>Lemon Cheesecake</h2>
+
+                    <p>
+                        Smooth, creamy cheesecake with a buttery biscuit
+                        base, topped with tangy lemon curd, fresh lemon zest
+                        and a light swirl of whipped cream.
+                    </p>
+
+                    <span class="menu-price">RM18</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- 4. CHOCOLATE CAKE -->
+            <div class="menu-item reverse">
+
+                <div class="menu-image">
+                    <img src="images/20menuchococake.png"
+                         alt="Chocolate Cake">
+                </div>
+
+                <div class="menu-info">
+
+                    <h2>Chocolate Cake</h2>
+
+                    <p>
+                        Rich, moist chocolate sponge layered with smooth
+                        chocolate ganache, finished with chocolate shavings
+                        and a swirl of chocolate cream.
+                    </p>
+
+                    <span class="menu-price">RM18</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- 5. MATCHA MILLE CRÊPE -->
+            <div class="menu-item">
+
+                <div class="menu-image">
+                    <img src="images/21menumatchacrepe.png"
+                         alt="Matcha Mille Crêpe">
+                </div>
+
+                <div class="menu-info">
+
+                    <h2>Matcha Mille Crêpe</h2>
+
+                    <p>
+                        Delicate layers of thin matcha crepes and smooth cream,
+                        finished with a dusting of matcha powder,
+                        whipped cream and crushed pistachios.
+                    </p>
+
+                    <span class="menu-price">RM18</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- 6. STRAWBERRY SHORTCAKE -->
+            <div class="menu-item reverse">
+
+                <div class="menu-image">
+                    <img src="images/22menustrawberryshortcake.png"
+                         alt="Strawberry Shortcake">
+                </div>
+
+                <div class="menu-info">
+
+                    <h2>Strawberry Shortcake</h2>
+
+                    <p>
+                        Soft vanilla sponge layered with fresh strawberries
+                        and fluffy whipped cream, topped with strawberry
+                        slices and a light dusting of berry crumbs.
+                    </p>
+
+                    <span class="menu-price">RM20</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- 7. CHOCOLATE WAFFLE -->
+            <div class="menu-item">
+
+                <div class="menu-image">
+                    <img src="images/23menuchocowaffle.png"
+                         alt="Chocolate Waffle">
+                </div>
+
+                <div class="menu-info">
+
+                    <h2>Chocolate Waffle</h2>
+
+                    <p>
+                        Warm, crispy chocolate waffles drizzled with rich
+                        chocolate sauce, served with chocolate ice cream,
+                        whipped cream and fresh berries.
+                    </p>
+
+                    <span class="menu-price">RM25</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- 8. BERRY PANNA COTTA -->
+            <div class="menu-item reverse">
+
+                <div class="menu-image">
+                    <img src="images/24menuberrypanacotta.png"
+                         alt="Berry Panna Cotta">
+                </div>
+
+                <div class="menu-info">
+
+                    <h2>Berry Panna Cotta</h2>
+
+                    <p>
+                        Silky vanilla panna cotta topped with glossy mixed-berry
+                        compote, fresh strawberries, raspberries and blueberries,
+                        finished with a sprig of mint.
+                    </p>
+
+                    <span class="menu-price">RM22</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-logo">
+            <a href="index.html">Bramley Yard</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Contact Us</h3>
+
+            <p>
+                <i class="bi bi-geo-alt"></i>
+                No. 8, Jalan Kerinchi, Bangsar, 59200 Kuala Lumpur
+            </p>
+
+            <p>
+                <i class="bi bi-telephone"></i>
+                +60 1-234 5678
+            </p>
+
+            <p>
+                <i class="bi bi-envelope"></i>
+                bramleyyard@gmail.com
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Opening Hours</h3>
+
+            <p>Mon - Fri&nbsp;&nbsp; 8:00 AM - 10:00 PM</p>
+            <p>Sat - Sun&nbsp;&nbsp; 9:00 AM - 11:00 PM</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Follow Us</h3>
+
+            <div class="social-links">
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="TikTok">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="menu-effects.js"></script>
+    
+</body>
+</html>

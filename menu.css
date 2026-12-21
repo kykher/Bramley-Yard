@@ -1,0 +1,649 @@
+
+/* =================================
+   MENU PAGE
+================================= */
+
+.menu-page {
+    width: 100%;
+    background-color: #F5EFE5;
+    color: #24150E;
+    padding: 45px 6% 70px;
+}
+
+/* MENU HEADING */
+
+.menu-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.menu-heading h1 {
+    font-family: 'EB Garamond', serif;
+    font-size: 48px;
+    font-weight: 500;
+    font-style: italic;
+    margin-bottom: 2px;
+}
+
+.menu-heading p {
+    font-family: 'Lato', sans-serif;
+    font-size: 17px;
+    margin-top: 0;
+}
+
+/* =================================
+   MENU CATEGORY BUTTONS
+================================= */
+
+.menu-categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 88%;
+    max-width: 1450px;
+    gap: 15px;
+    margin: 35px auto 45px;
+}
+
+.menu-categories button {
+    min-height: 48px;
+    padding: 12px 15px;
+    border: 1px solid #C9BBA7;
+    border-radius: 8px;
+    background: transparent;
+    color: #24150E;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.menu-categories button:hover {
+    background-color: #A8845B;
+    color: #FFFFFF;
+    border-color: #A8845B;
+    transform: translateY(-3px);
+}
+
+.menu-categories button.active {
+    background-color: #A8845B;
+    color: #FFFFFF;
+    border-color: #A8845B;
+}
+
+.menu-categories button.active:hover {
+    background-color: #624737;
+    border-color: #624737;
+}
+
+/* =================================
+   MENU LIST
+================================= */
+
+.menu-list {
+    width: 88%;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+/* INDIVIDUAL MENU ITEM */
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    min-height: 280px;
+    padding: 35px 0;
+    border-bottom: 1px solid #C9BBA7;
+}
+
+/* ALTERNATING MENU ITEMS */
+
+.menu-item.reverse {
+    flex-direction: row-reverse;
+}
+
+/* =================================
+   FOOD IMAGE
+================================= */
+
+.menu-image {
+    flex: 0 0 38%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+    cursor: pointer;
+}
+
+.menu-image img {
+    width: 100%;
+    max-width: 350px;
+    height: 230px;
+    object-fit: contain;
+    display: block;
+
+    transform-origin: center;
+
+    transition:
+        transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+        filter 0.5s ease;
+}
+
+/* IMAGE HOVER EFFECT */
+
+.menu-image:hover img {
+    transform: scale(1.10) translateY(-7px);
+
+    filter:
+        drop-shadow(0 8px 5px rgba(36, 21, 14, 0.10))
+        drop-shadow(0 15px 12px rgba(168, 132, 91, 0.18));
+}
+
+/* KEYBOARD FOCUS */
+
+.menu-image:focus-visible {
+    outline: 2px solid #A8845B;
+    outline-offset: 5px;
+}
+
+/* =================================
+   MENU DESCRIPTION
+================================= */
+
+.menu-info {
+    flex: 1;
+    padding-left: 28px;
+    border-left: 1px solid #C9BBA7;
+}
+
+.menu-item.reverse .menu-info {
+    padding-left: 0;
+    padding-right: 28px;
+    border-left: none;
+    border-right: 1px solid #C9BBA7;
+    text-align: right;
+}
+
+.menu-info h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    font-style: italic;
+    margin: 0 0 10px;
+}
+
+.menu-info p {
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 10px;
+}
+
+.menu-price {
+    display: block;
+    font-family: 'EB Garamond', serif;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+/* =================================
+   SCROLL SLIDE-UP ANIMATION
+================================= */
+
+/* ITEMS BEFORE THEY APPEAR */
+
+.js-enabled .menu-item {
+    opacity: 0;
+    transform: translateY(40px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+/* ITEMS AFTER THEY APPEAR */
+
+.js-enabled .menu-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =================================
+   MENU PAGE - FOOTER FIX
+================================= */
+
+.footer {
+    grid-template-columns: 1.1fr 1.8fr 1fr 0.8fr;
+}
+
+.footer-column {
+    min-width: 0;
+}
+
+.footer-column p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.footer-column p i {
+    flex-shrink: 0;
+}
+
+/* =================================
+   FOOD IMAGE CLICK POPUP
+================================= */
+
+.food-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: rgba(36, 21, 14, 0.75);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.food-modal.open {
+    display: flex;
+}
+
+.food-modal-content {
+    position: relative;
+    background: #F5EFE5;
+    width: 100%;
+    max-width: 650px;
+    padding: 35px;
+    border-radius: 14px;
+    text-align: center;
+
+    animation: foodPopup 0.35s ease;
+}
+
+.food-modal-content img {
+    width: 100%;
+    max-width: 380px;
+    height: 280px;
+    object-fit: contain;
+    margin: 0 auto 15px;
+}
+
+.food-modal-content h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 32px;
+    font-style: italic;
+    color: #24150E;
+    margin-bottom: 10px;
+}
+
+.food-modal-content p {
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #2B211B;
+    margin-bottom: 12px;
+}
+
+.food-modal-price {
+    font-family: 'EB Garamond', serif;
+    font-size: 23px;
+    font-weight: 600;
+    color: #24150E;
+}
+
+/* CLOSE BUTTON */
+
+.food-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+
+    border: none;
+    background: none;
+    color: #24150E;
+
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.food-modal-close:hover {
+    color: #A8845B;
+}
+
+/* POPUP ANIMATION */
+
+@keyframes foodPopup {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .menu-page {
+        padding: 35px 5% 50px;
+    }
+
+    .menu-heading h1 {
+        font-size: 34px;
+    }
+
+    .menu-heading p {
+        font-size: 14px;
+    }
+
+    .menu-categories {
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .menu-list {
+        width: 100%;
+    }
+
+    .menu-item,
+    .menu-item.reverse {
+        flex-direction: column;
+        gap: 15px;
+        min-height: auto;
+        padding: 25px 0;
+    }
+
+    .menu-image {
+        flex: none;
+        width: 100%;
+    }
+
+    .menu-image img {
+        max-width: 300px;
+        height: 200px;
+    }
+
+    .menu-info,
+    .menu-item.reverse .menu-info {
+        width: 100%;
+        padding: 15px 0 0;
+        border-left: none;
+        border-right: none;
+        text-align: center;
+    }
+
+    .menu-info h2 {
+        font-size: 24px;
+    }
+
+    .menu-info p {
+        font-size: 14px;
+    }
+
+    .menu-price {
+        font-size: 19px;
+    }
+}
+
+/* TABLET FOOTER */
+
+@media (max-width: 750px) {
+    .footer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .menu-heading h1 {
+        font-size: 30px;
+    }
+
+    .menu-image img {
+        max-width: 260px;
+        height: 180px;
+    }
+
+    .menu-info h2 {
+        font-size: 21px;
+    }
+
+    .menu-info p {
+        font-size: 13px;
+    }
+
+    .food-modal-content {
+        padding: 25px 18px;
+    }
+
+    .food-modal-content img {
+        height: 200px;
+    }
+
+    .food-modal-content h2 {
+        font-size: 26px;
+    }
+}
+
+/* MOBILE FOOTER */
+
+@media (max-width: 450px) {
+    .footer {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .menu-image img,
+    .menu-categories button,
+    .menu-item {
+        transition: none;
+    }
+
+    .menu-image:hover img {
+        transform: none;
+        filter: none;
+    }
+
+    .menu-categories button:hover {
+        transform: none;
+    }
+
+    .js-enabled .menu-item {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* =================================
+   POPUP CLOSE BUTTON
+================================= */
+
+.food-modal-content {
+    position: relative;
+}
+
+.food-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    z-index: 10000;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+    color: #24150E;
+
+    font-size: 30px;
+    cursor: pointer;
+    pointer-events: auto;
+
+    transition: color 0.3s ease;
+}
+
+.food-modal-close:hover {
+    color: #A8845B;
+}
+
+/* =====================================
+   MOBILE MENU - FIGMA DESIGN MATCH
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+    /* MENU HEADING */
+    .menu-heading {
+        padding: 22px 15px 12px;
+        text-align: center;
+    }
+
+    .menu-heading h1 {
+        font-size: 32px;
+        margin-bottom: 12px;
+    }
+
+    .menu-heading p {
+        font-size: 16px;
+        line-height: 1.35;
+        margin: 0 auto;
+        max-width: 340px;
+    }
+
+    /* MENU CATEGORY BUTTONS */
+    .menu-categories {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 12px 16px 15px;
+        margin: 0;
+    }
+
+    .menu-categories button {
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 5px;
+        font-size: 13px;
+        border-radius: 13px;
+    }
+
+    /* MENU LIST */
+    .menu-list {
+        padding: 0 16px;
+        margin: 0;
+    }
+
+    /* EACH MENU ITEM */
+    .menu-item {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 0;
+        margin: 0;
+        border-bottom: 1px solid #CDBBA5;
+        min-height: 175px;
+    }
+
+    /* IMAGE ON LEFT */
+    .menu-image {
+        width: 46%;
+        flex: 0 0 46%;
+        height: 125px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .menu-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    /* DISH DETAILS ON RIGHT */
+    .menu-info {
+        flex: 1;
+        min-width: 0;
+        padding: 0 0 0 14px;
+        border-left: 1px solid #A8845B;
+        text-align: left;
+    }
+
+    .menu-info h2 {
+        font-size: 22px;
+        line-height: 1.15;
+        margin: 0 0 12px;
+    }
+
+    .menu-info p {
+        font-size: 12px;
+        line-height: 1.35;
+        margin: 0 0 12px;
+    }
+
+    .menu-price {
+        display: block;
+        font-size: 20px;
+        margin-top: 8px;
+    }
+
+    /* ALTERNATING LAYOUT */
+    .menu-item.reverse {
+        flex-direction: row-reverse;
+    }
+
+    .menu-item.reverse .menu-info {
+        border-left: none;
+        border-right: 1px solid #A8845B;
+        padding: 0 14px 0 0;
+        text-align: right;
+    }
+
+    .menu-item:last-child {
+        border-bottom: none;
+    }
+}
+
+/* CENTRE FOOTER LOGO ON MOBILE */
+
+@media (max-width: 450px) {
+
+    .footer-logo {
+        text-align: center;
+        padding: 0 0 15px;
+    }
+
+    .footer-logo a {
+        display: inline-block;
+    }
+
+}

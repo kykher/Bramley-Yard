@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | Bramley Yard</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+
+ 
+<!-- NAVIGATION BAR -->
+<header class="navbar">
+
+    <a href="index.html" class="logo">Bramley Yard</a>
+
+    <button class="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="reservation.html">Reservation</a>
+    </nav>
+
+</header>
+
+
+    <main class="gallery-page">
+
+        <!-- GALLERY INTRODUCTION -->
+        <section class="page-grid gallery-intro">
+            <div class="gallery-title">
+                <h1>Gallery</h1>
+                <p>A glimpse of our cosy corner</p>
+                <span class="title-rule"></span>
+            </div>
+        </section>
+
+        <!-- TOP PHOTO GALLERY -->
+        <section class="page-grid top-gallery" aria-label="Food and coffee photos">
+            <figure class="photo photo-tall">
+                <img src="images/7.jpg" alt="Café food and dining">
+            </figure>
+            <figure class="photo">
+                <img src="images/2.jpg" alt="Freshly prepared café dish">
+            </figure>
+            <figure class="photo">
+                <img src="images/3.jpg" alt="Coffee and café treats">
+            </figure>
+            <figure class="photo">
+                <img src="images/4.jpg" alt="Café dining experience">
+            </figure>
+            <figure class="photo">
+                <img src="images/5.jpg" alt="Fresh café food">
+            </figure>
+        </section>
+
+        <!-- GALLERY DIVIDER -->
+        <div class="page-grid gallery-divider">
+            <span></span>
+        </div>
+
+        <!-- INTERACTIVE PHOTO SLIDER -->
+        <section class="page-grid featured-gallery" aria-label="Interactive café photo slider">
+            <div class="slider" id="gallerySlider">
+                <div class="slides">
+                    <figure class="slide active">
+                        <img src="images/interior 1.png" alt="Bramley Yard café interior">
+                    </figure>
+                    <figure class="slide">
+                        <img src="images/interior 2.png" alt="Bramley Yard café seating area">
+                    </figure>
+                    <figure class="slide">
+                        <img src="images/interior 3.jpg" alt="Bramley Yard café atmosphere">
+                    </figure>
+                </div>
+
+                <button class="slider-arrow previous" type="button" aria-label="Previous image">
+                    &#10094;
+                </button>
+                <button class="slider-arrow next" type="button" aria-label="Next image">
+                    &#10095;
+                </button>
+
+                <div class="slider-dots">
+                    <button class="dot active" type="button" aria-label="Show image 1"></button>
+                    <button class="dot" type="button" aria-label="Show image 2"></button>
+                    <button class="dot" type="button" aria-label="Show image 3"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTTOM PHOTO GALLERY -->
+        <section class="page-grid bottom-gallery" aria-label="More café and dessert photos">
+            <figure class="photo">
+                <img src="images/8.jpg" alt="Café dessert">
+            </figure>
+            <figure class="photo">
+                <img src="images/6.jpg" alt="Café food selection">
+            </figure>
+            <figure class="photo">
+                <img src="images/1.jpg" alt="Bramley Yard café">
+            </figure>
+            <figure class="photo">
+                <img src="images/9.jpg" alt="Café dining and desserts">
+            </figure>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <a href="index.html">Bramley Yard</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Contact Us</h3>
+            <p><i class="bi bi-geo-alt"></i> No. 8, Jalan Kerinchi, Bangsar, 59200 Kuala Lumpur</p>
+            <p><i class="bi bi-telephone"></i> +60 1-234 5678</p>
+            <p><i class="bi bi-envelope"></i> bramleyyard@gmail.com</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Opening Hours</h3>
+            <p>Mon - Fri: 8:00 AM - 10:00 PM</p>
+            <p>Sat - Sun: 9:00 AM - 11:00 PM</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Follow Us</h3>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- IMAGE LIGHTBOX -->
+    <div class="lightbox" id="imageLightbox" aria-hidden="true">
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close enlarged image">
+            &times;
+        </button>
+        <img id="lightboxImage" src="" alt="Enlarged gallery image">
+    </div>
+
+    <!-- GALLERY JAVASCRIPT -->
+    <script src="script2.js"></script>
+
+</body>
+</html>
