@@ -1,0 +1,1749 @@
+
+/* =========================================
+   BRAMLEY YARD - GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --espresso: #24150E;
+    --walnut: #624737;
+    --caramel: #A8845B;
+    --beige: #DCCBB3;
+    --cream: #F5EFE5;
+    --text: #2B211B;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--cream);
+    color: var(--text);
+}
+
+h1, h2, h3 {
+    font-family: 'EB Garamond', serif;
+    font-weight: 400;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =========================================
+   NAVIGATION BAR
+========================================= */
+
+.navbar {
+    width: 100%;
+    height: 80px;
+    background-color: var(--espresso);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+}
+
+.logo {
+    font-family: 'EB Garamond', serif;
+    font-size: 30px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--cream);
+    text-decoration: none;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.navbar nav a {
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.navbar nav a:hover {
+    color: var(--caramel);
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(36, 21, 14, 0.75),
+        rgba(36, 21, 14, 0.15)
+    );
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 550px;
+    padding-left: 6%;
+    color: var(--cream);
+}
+
+.hero-welcome {
+    display: block;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--caramel);
+    margin-bottom: 18px;
+}
+
+.hero-content h1 {
+    font-size: 64px;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--caramel);
+    max-width: 280px;
+    margin-bottom: 25px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background-color: var(--caramel);
+    color: white;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 15px;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+/* HERO BUTTON HOVER EFFECT */
+
+.hero-btn {
+    transition: 
+        background-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.hero-btn:hover {
+    background-color: var(--walnut);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(36, 21, 14, 0.25);
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    max-width: 1200px;
+    margin: 0 auto 25px;
+}
+
+.section-heading span {
+    flex: 1;
+    height: 1px;
+    background-color: var(--walnut);
+}
+
+.section-heading h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--espresso);
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   DISCOVER OUR SIGNATURES
+========================================= */
+
+.signatures {
+    width: 100%;
+    background-color: var(--cream);
+    padding: 35px 4% 55px;
+}
+
+.signature-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 410px));
+    justify-content: center;
+    gap: 20px;
+    max-width: 1270px;
+    margin: 0 auto;
+}
+
+.signature-card {
+    width: 100%;
+    min-height: 460px;
+    background-color: var(--cream);
+    border: 1px solid rgba(98, 71, 55, 0.15);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+    text-align: center;
+}
+
+.signature-card > img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 18px 18px 12px 12px;
+}
+
+.signature-info {
+    padding: 12px 18px 20px;
+}
+
+.signature-info h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--espresso);
+    margin-bottom: 7px;
+}
+
+.signature-info p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    max-width: 320px;
+    margin: 0 auto 15px;
+}
+
+.signature-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 9px 20px;
+    background-color: transparent;
+    border: 1px solid var(--walnut);
+    border-radius: 18px;
+    color: var(--espresso);
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.3s ease;
+}
+
+.signature-btn span {
+    font-size: 16px;
+}
+
+.signature-btn:hover {
+    background-color: var(--caramel);
+    border-color: var(--caramel);
+    color: white;
+}
+
+
+/* =========================================
+   ABOUT BRAMLEY YARD
+========================================= */
+
+.about-preview {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 20px 4% 65px;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.about-image {
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 15px;
+    transition: transform 0.5s ease;
+}
+
+.about-image:hover img {
+    transform: scale(1.04);
+}
+
+.about-content {
+    padding: 15px 10px;
+}
+
+.about-content h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 38px;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--espresso);
+    margin-bottom: 22px;
+}
+
+.about-content p {
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text);
+    margin-bottom: 22px;
+    max-width: 500px;
+}
+
+.about-btn {
+    display: inline-block;
+    background-color: var(--caramel);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 15px;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.about-btn:hover {
+    background-color: var(--walnut);
+}
+
+
+/* =========================================
+   CAFE HIGHLIGHTS
+========================================= */
+
+.features {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 25px 4% 20px;
+    background-color: var(--cream);
+}
+
+/* HIGHLIGHTS HEADING */
+
+.features .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 55px;
+}
+
+.features .section-heading span {
+    flex: 1;
+    height: 1px;
+    background-color: var(--walnut);
+}
+
+.features .section-heading h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 26px;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--espresso);
+    white-space: nowrap;
+}
+
+/* THREE FEATURE COLUMNS */
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+/* INDIVIDUAL FEATURES */
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* FEATURE ICONS */
+
+.feature img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    border-radius: 0;
+    display: block;
+    margin: 0 auto 20px;
+}
+
+/* INDIVIDUAL ICON ADJUSTMENTS */
+
+.feature:nth-child(1) img {
+    transform: scale(1.5);
+}
+
+.feature:nth-child(2) img {
+    transform: scale(1.5);
+}
+
+.feature:nth-child(3) img {
+    transform: scale(2);
+}
+
+/* FEATURE TITLES */
+
+.feature h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--espresso);
+    margin-bottom: 12px;
+}
+
+/* FEATURE DESCRIPTIONS */
+
+.feature p {
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    width: 100%;
+    min-height: 0;
+    background-color: var(--espresso);
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 950px) {
+
+    .navbar nav {
+        gap: 15px;
+    }
+
+    .signature-container {
+        grid-template-columns: repeat(2, minmax(0, 410px));
+    }
+
+    .about-preview {
+        gap: 30px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px 5%;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero {
+        height: 420px;
+    }
+
+    .hero-content {
+        padding-left: 5%;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+
+    .signatures {
+        padding: 35px 5%;
+    }
+
+    .section-heading {
+        gap: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .signature-container {
+        grid-template-columns: minmax(0, 410px);
+    }
+
+    .signature-card > img {
+        height: 220px;
+    }
+
+    .about-preview {
+        grid-template-columns: 1fr;
+        padding: 10px 5% 35px;
+        gap: 20px;
+    }
+
+    .about-image {
+        height: 260px;
+    }
+
+    .about-content {
+        padding: 10px 0;
+    }
+
+    .about-content h2 {
+        font-size: 30px;
+    }
+
+    .about-content p {
+        font-size: 14px;
+    }
+
+    .features {
+        padding: 35px 5% 45px;
+    }
+
+    .features .section-heading {
+        gap: 12px;
+        margin-bottom: 35px;
+    }
+
+    .features .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .feature img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .feature h3 {
+        font-size: 22px;
+    }
+
+}
+
+/* =========================================
+   RESERVATION BANNER
+========================================= */
+
+.reservation-banner {
+    width: 86%;
+    max-width: 1100px;
+    height: 140px;
+    margin: 20px auto 45px;
+
+    display: flex;
+    align-items: stretch;
+
+    background-color: var(--cream);
+    border: 1px solid rgba(98, 71, 55, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+}
+
+.reservation-image {
+    width: 45%;
+    min-height: 140px;
+    flex-shrink: 0;
+}
+
+.reservation-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 140px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 0;
+}
+
+.reservation-content {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 18px 22px;
+}
+
+.reservation-content h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 600;
+
+    color: var(--espresso);
+    margin-bottom: 5px;
+}
+
+.reservation-content p {
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.reservation-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 8px 16px;
+
+    background-color: var(--caramel);
+    color: white;
+
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+
+    text-decoration: none;
+    border-radius: 12px;
+
+    transition: 0.3s ease;
+}
+
+.reservation-btn:hover {
+    background-color: var(--walnut);
+}
+
+.reservation-btn span {
+    font-size: 16px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    width: 100%;
+    min-height: 145px;
+
+    background-color: var(--espresso);
+    color: var(--cream);
+
+    display: grid;
+    grid-template-columns: 1.1fr 1.5fr 1fr 0.8fr;
+
+    align-items: center;
+
+    padding: 25px 5%;
+}
+
+
+/* FOOTER LOGO */
+
+.footer-logo {
+    padding-right: 20px;
+}
+
+.footer-logo a {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px;
+    font-style: italic;
+    color: var(--cream);
+    text-decoration: none;
+}
+
+
+/* FOOTER COLUMNS */
+
+.footer-column {
+    min-height: 85px;
+
+    padding: 0 20px;
+
+    border-left: 1px solid rgba(220, 203, 179, 0.5);
+}
+
+.footer-column h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 8px;
+}
+
+.footer-column p {
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--cream);
+    margin-bottom: 2px;
+}
+
+
+
+/* FOOTER SOCIAL ICONS */
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.social-links i {
+    font-size: 18px;
+}
+
+.social-links a:hover {
+    color: var(--caramel);
+}
+
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 750px) {
+
+    .reservation-banner {
+        width: 90%;
+        flex-direction: column;
+    }
+
+    .reservation-image {
+        width: 100%;
+        height: 180px;
+    }
+
+    .reservation-image img {
+        height: 180px;
+    }
+
+    .reservation-content {
+        padding: 20px;
+    }
+
+    .footer {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        padding: 30px 6%;
+    }
+
+    .footer-column {
+        padding: 0 12px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .footer {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-logo {
+        padding: 0 0 15px;
+    }
+
+    .footer-column {
+        border-left: none;
+        border-top: 1px solid rgba(220, 203, 179, 0.4);
+        padding: 15px 0 0;
+    }
+
+}
+
+/* =========================================
+   RESERVATION BANNER - FIGMA MATCH
+========================================= */
+
+.reservation-banner {
+    width: 88%;
+    max-width: 1500px;
+    min-height: 280px;
+    height: auto;
+
+    margin: 65px auto 55px;
+
+    display: flex;
+    align-items: stretch;
+
+    background-color: var(--cream);
+
+    border: 1px solid rgba(98, 71, 55, 0.2);
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+}
+
+/* RESERVATION IMAGE */
+
+.reservation-image {
+    width: 50%;
+    min-width: 50%;
+    height: 280px;
+    overflow: hidden;
+}
+
+.reservation-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 0;
+}
+
+/* RESERVATION TEXT */
+
+.reservation-content {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 35px 40px;
+}
+
+.reservation-content h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 36px;
+    font-weight: 600;
+    font-style: italic;
+
+    color: var(--espresso);
+
+    margin-bottom: 12px;
+}
+
+.reservation-content p {
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+
+    color: var(--text);
+
+    margin-bottom: 20px;
+    max-width: 480px;
+}
+
+.reservation-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 13px 25px;
+
+    background-color: var(--caramel);
+    color: white;
+
+    text-decoration: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+
+    border-radius: 15px;
+
+    transition: 0.3s ease;
+}
+
+.reservation-btn:hover {
+    background-color: var(--walnut);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .reservation-banner {
+        width: 90%;
+        flex-direction: column;
+    }
+
+    .reservation-image {
+        width: 100%;
+        min-width: 100%;
+        height: 220px;
+    }
+
+    .reservation-content {
+        padding: 28px;
+    }
+
+    .reservation-content h2 {
+        font-size: 30px;
+    }
+
+}
+
+/* =========================================
+   SIGNATURE CARDS - FIGMA REFINEMENT
+========================================= */
+
+.signatures {
+    padding: 35px 4% 55px;
+}
+
+.signature-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+
+    max-width: 1580px;
+    margin: 0 auto;
+}
+
+.signature-card {
+    width: 100%;
+    height: 460px;
+    min-height: 0;
+
+    background-color: var(--cream);
+
+    border: 1px solid rgba(98, 71, 55, 0.15);
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+
+    text-align: center;
+    padding-bottom: 0;
+}
+
+.signature-card img {
+    display: block;
+
+    width: 100%;
+    height: 250px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 20px 20px 12px 12px;
+}
+
+.signature-info {
+    padding: 15px 20px 20px;
+}
+
+.signature-info h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+
+    color: var(--espresso);
+
+    margin: 0 0 10px;
+}
+
+.signature-info p {
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+
+    color: var(--text);
+
+    max-width: 380px;
+    margin: 0 auto 20px;
+}
+
+.signature-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 12px 25px;
+
+    background-color: transparent;
+
+    border: 1px solid var(--walnut);
+    border-radius: 25px;
+
+    color: var(--espresso);
+
+    text-decoration: none;
+
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+
+    transition: 0.3s ease;
+}
+
+.signature-btn:hover {
+    background-color: var(--caramel);
+    border-color: var(--caramel);
+    color: white;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    .signature-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .signature-container {
+        grid-template-columns: 1fr;
+    }
+
+    .signature-card {
+        height: auto;
+    }
+
+    .signature-card img {
+        height: 240px;
+    }
+}
+
+/* ALIGN SIGNATURE CARD CONTENT */
+
+.signature-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 20px 20px;
+}
+
+.signature-info h3 {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 10px;
+}
+
+.signature-info p {
+    min-height: 45px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin: 0 auto 20px;
+    line-height: 1.5;
+}
+
+.signature-btn {
+    margin-top: 0;
+}
+
+/* FOOTER SOCIAL ICONS */
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* FOOTER CONTACT ICONS */
+.footer-column p {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    line-height: 1.6;
+}
+/* FOOTER CONTACT ICONS */
+.footer-column p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-column p i {
+    width: 16px;
+    min-width: 16px;
+    font-size: 16px;
+    text-align: center;
+    color: #F5EFE5;
+}
+.footer-column p i {
+    width: 18px;
+    min-width: 18px;
+    font-size: 17px;
+    font-weight: normal;
+    text-align: center;
+    color: #F5EFE5;
+}
+/* =================================
+   HOMEPAGE SCROLL REVEAL EFFECT
+================================= */
+
+.js-enabled .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.js-enabled .reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger signature cards */
+.signature-card:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.signature-card:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+/* Stagger feature items */
+.feature:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.feature:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .js-enabled .reveal,
+    .js-enabled .reveal.show {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* =================================
+   HERO HORIZONTAL SLIDESHOW
+================================= */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* SLIDING TRACK */
+
+.hero-slides {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    width: 300%;
+    height: 100%;
+    z-index: 0;
+
+    transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hero-slides img {
+    flex: 0 0 33.333333%;
+    width: 33.333333%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* DARK OVERLAY */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(36, 21, 14, 0.75),
+        rgba(36, 21, 14, 0.15)
+    );
+    z-index: 1;
+}
+
+/* HERO TEXT */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 550px;
+    padding-left: 6%;
+    color: var(--cream);
+}
+
+/* NAVIGATION DOTS */
+
+.hero-dots {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 3;
+}
+
+.hero-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(245, 239, 229, 0.55);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hero-dot.active {
+    width: 25px;
+    border-radius: 10px;
+    background: var(--caramel);
+}
+
+.hero-dot:hover {
+    background: var(--cream);
+}
+/* SIGNATURE MENU BUTTON HOVER EFFECT */
+
+.signature-btn {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.signature-btn:hover {
+    background-color: var(--caramel);
+    color: var(--cream);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(36, 21, 14, 0.25);
+}
+/* ABOUT AND RESERVATION BUTTON HOVER EFFECT */
+
+.about-btn,
+.reservation-btn {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.about-btn:hover,
+.reservation-btn:hover {
+    background-color: var(--walnut);
+    color: var(--cream);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(36, 21, 14, 0.25);
+}
+/* SIGNATURE FOOD CARD HOVER EFFECT */
+
+.signature-card {
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.signature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(36, 21, 14, 0.16);
+}
+
+/* FOOD IMAGE ZOOM */
+
+.signature-card img {
+    transition: transform 0.5s ease;
+}
+
+.signature-card:hover img {
+    transform: scale(1.06);
+}
+/* FOOD IMAGE ZOOM */
+
+.signature-card img {
+    transition: transform 0.5s ease;
+}
+
+.signature-card:hover img {
+    transform: scale(1.06);
+}
+/* SIGNATURE CARD INTERACTIONS */
+
+.signature-card {
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.signature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 16px 30px rgba(36, 21, 14, 0.18);
+}
+
+.signature-card img {
+    transition: transform 0.6s ease;
+}
+
+.signature-card:hover img {
+    transform: scale(1.08);
+}
+
+/* EXPLORE MENU ARROW */
+
+.signature-btn span {
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+}
+
+.signature-btn:hover span {
+    transform: translateX(5px);
+}
+
+
+
+/* =====================================
+   CAFE HIGHLIGHTS - ENHANCED HOVER
+===================================== */
+
+.feature {
+    position: relative;
+    transition: transform 0.4s ease;
+}
+
+/* Entire highlight responds to hover */
+
+.feature:hover {
+    transform: translateY(-5px);
+}
+
+/* ICON FLOAT + GLOW */
+
+.feature img {
+    position: relative;
+    transition:
+        transform 0.45s ease,
+        filter 0.45s ease;
+}
+
+.feature:hover img {
+    transform: translateY(-12px) scale(1.13);
+    filter: drop-shadow(0 0 15px rgba(168, 132, 91, 0.65));
+}
+
+/* HEADING UNDERLINE */
+
+.feature h3 {
+    position: relative;
+    display: inline-block;
+}
+
+.feature h3::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    width: 55px;
+    height: 2px;
+    background: var(--caramel);
+    transform: translateX(-50%) scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.feature:hover h3::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* DESCRIPTION */
+
+.feature p {
+    transition:
+        color 0.4s ease,
+        transform 0.4s ease;
+}
+
+.feature:hover p {
+    color: var(--walnut);
+    transform: translateY(4px);
+}
+
+/* DECORATIVE SPARKLES */
+
+.feature::before,
+.feature::after {
+    position: absolute;
+    color: var(--caramel);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+}
+
+.feature::before {
+    content: "✦";
+    top: 0;
+    right: 25%;
+    font-size: 18px;
+    transform: scale(0.4) rotate(-30deg);
+}
+
+.feature::after {
+    content: "✧";
+    top: 45px;
+    left: 25%;
+    font-size: 16px;
+    transform: scale(0.4) rotate(30deg);
+}
+
+.feature:hover::before,
+.feature:hover::after {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .feature,
+    .feature img,
+    .feature h3::after,
+    .feature p,
+    .feature::before,
+    .feature::after {
+        transition: none;
+    }
+}
+
+/* NAVBAR - MATCH ABOUT US PAGE */
+.navbar {
+    min-height: 78px;
+    padding: 10px 0;
+    background-color: #24150E !important;
+}
+
+.navbar .container {
+    max-width: 1660px;
+}
+
+.navbar .navbar-brand {
+    color: #F5EFE5 !important;
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 36px;
+    font-weight: 500;
+    margin-right: 30px;
+}
+
+.navbar .navbar-nav {
+    align-items: center;
+    gap: 22px;
+}
+
+.navbar .nav-link {
+    color: #F5EFE5 !important;
+    font-size: 15px;
+    padding: 8px 6px !important;
+    transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #A8845B !important;
+}
+
+.navbar .nav-link.active {
+    color: #F5EFE5 !important;
+}
+
+@media (max-width: 991px) {
+    .navbar .navbar-nav {
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .navbar .navbar-brand {
+        font-size: 30px;
+    }
+}
+
+/* FIX HOMEPAGE NAVIGATION POSITION */
+header.navbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6% !important;
+    box-sizing: border-box;
+}
+
+header.navbar .logo {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+header.navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 28px;
+    margin: 0;
+}
+
+
+/* =================================
+   MOBILE HAMBURGER NAVIGATION
+   WITH SMOOTH DROPDOWN
+================================= */
+
+.menu-toggle {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: #F5EFE5;
+        font-size: 27px;
+        cursor: pointer;
+        z-index: 1001;
+    }
+
+    .navbar nav.main-nav {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #24150E;
+        flex-direction: column;
+        padding: 0;
+        z-index: 1000;
+
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+            max-height 0.8s ease,
+            opacity 0.5s ease,
+            visibility 0.8s ease;
+    }
+
+    .navbar nav.main-nav.show {
+        max-height: 600px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .navbar nav.main-nav a {
+        display: block;
+        width: 100%;
+        flex-shrink: 0;
+        text-align: center;
+        padding: 17px;
+        color: #F5EFE5;
+        border-bottom: 1px solid #A8845B;
+        text-decoration: none;
+    }
+}
+
+/* =================================
+   MOBILE HAMBURGER NAVIGATION
+   BRAMLEY YARD
+================================= */
+
+.menu-toggle {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+
+    header.navbar {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 6%;
+        min-height: 75px;
+        height: auto;
+    }
+
+    .menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: #F5EFE5;
+        font-size: 30px;
+        cursor: pointer;
+        z-index: 1001;
+    }
+
+    header.navbar nav.main-nav {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #24150E;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0;
+        z-index: 1000;
+
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+            max-height 0.8s ease,
+            opacity 0.5s ease,
+            visibility 0.8s ease;
+    }
+
+    header.navbar nav.main-nav.show {
+        max-height: 600px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    header.navbar nav.main-nav a {
+        display: block;
+        width: 100%;
+        padding: 18px;
+        text-align: center;
+        color: #F5EFE5;
+        border-bottom: 1px solid #A8845B;
+        text-decoration: none;
+    }
+
+    header.navbar nav.main-nav a.active {
+        color: #F5EFE5;
+    }
+}
+/* CENTRE FOOTER LOGO ON MOBILE */
+
+@media (max-width: 450px) {
+
+    .footer-logo {
+        text-align: center;
+        padding: 0 0 15px;
+    }
+
+    .footer-logo a {
+        display: inline-block;
+    }
+
+}

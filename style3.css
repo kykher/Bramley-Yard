@@ -1,0 +1,728 @@
+:root {
+    --brand-espresso: #24150E;
+    --brand-mocha: #624737;
+    --brand-cream: #F5EFE5;
+    --brand-charcoal: #2B211B;
+    --brand-accent: #A8845B;
+    --brand-card: #DCCBB3;
+    --font-heading: "EB Garamond", Georgia, serif;
+    --font-body: "Lato", Arial, sans-serif;
+    --brand-radius: 8px;
+
+    /* Bootstrap 5 Overrides */
+    --bs-body-bg: var(--brand-cream);
+    --bs-body-color: var(--brand-charcoal);
+    --bs-body-font-family: var(--font-body);
+    --bs-body-font-size: 1rem;
+    --bs-body-line-height: 1.6;
+    --bs-heading-color: var(--brand-espresso);
+    --bs-border-radius: var(--brand-radius);
+    --bs-dark-rgb: 36, 21, 14;
+    --bs-light-rgb: 220, 203, 179;
+    --bs-tertiary-bg-rgb: 220, 203, 179;
+}
+
+h1,
+h2,
+.navbar-brand {
+    font-family: var(--font-heading);
+}
+
+/* Style Tile (Mobile -> Tablet -> Desktop) */
+.display-5 {
+    font-size: 2.25rem;
+    /* Mobile: 36px */
+}
+
+h1,
+.h1 {
+    font-size: 1.75rem;
+    /* Mobile: 28px */
+}
+
+h2,
+.h2 {
+    font-size: 1.5rem;
+    /* Mobile: 24px */
+}
+
+@media (min-width: 768px) {
+    .display-5 {
+        font-size: 3rem;
+        /* Tablet: 48px */
+    }
+
+    h1,
+    .h1 {
+        font-size: 2.25rem;
+        /* Tablet: 36px */
+    }
+
+    h2,
+    .h2 {
+        font-size: 1.75rem;
+        /* Tablet: 28px */
+    }
+}
+
+@media (min-width: 992px) {
+    .display-5 {
+        font-size: 4rem;
+        /* Desktop: 64px */
+    }
+
+    h1,
+    .h1 {
+        font-size: 3rem;
+        /* Desktop: 48px */
+    }
+
+    h2,
+    .h2 {
+        font-size: 2.25rem;
+        /* Desktop: 36px */
+    }
+}
+
+/* Style Tile shadow (X:0, Y:0, Blur:10, #000000 25%) */
+.brand-shadow {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+}
+
+[data-bs-theme="dark"] {
+    --bs-body-bg: var(--brand-espresso);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--brand-accent);
+    --bs-btn-border-color: var(--brand-accent);
+    --bs-btn-hover-bg: var(--brand-espresso);
+    --bs-btn-hover-border-color: var(--brand-espresso);
+    --bs-btn-active-bg: var(--brand-espresso);
+    --bs-btn-active-border-color: var(--brand-espresso);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(36, 21, 14, 0.18);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--brand-accent);
+    --bs-btn-border-color: var(--brand-accent);
+    --bs-btn-hover-bg: var(--brand-accent);
+    --bs-btn-hover-border-color: var(--brand-accent);
+    --bs-btn-active-bg: var(--brand-espresso);
+    --bs-btn-active-border-color: var(--brand-espresso);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-outline-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(36, 21, 14, 0.12);
+}
+
+.container {
+    --bs-gutter-x: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .container {
+        --bs-gutter-x: 3rem;
+    }
+}
+
+/* Keep Bootstrap navbar variables, but do not style the homepage header here.
+   The Bramley Yard header styles are defined at the bottom of this file. */
+
+.accordion {
+    --bs-accordion-bg: #FFF9F2;
+    --bs-accordion-active-bg: var(--brand-card);
+    --bs-accordion-active-color: var(--brand-espresso);
+}
+
+.modal-content {
+    background-color: var(--brand-cream);
+    border: 1px solid var(--brand-accent);
+    box-shadow: 0 16px 36px rgba(36, 21, 14, 0.22);
+}
+
+/* Form inputs & elevated warm card containers */
+.form-control,
+.form-select {
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.btn-primary:focus-visible,
+.btn-outline-primary:focus-visible,
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 0.25rem rgba(168, 132, 91, 0.35);
+    transform: translateY(-1px);
+}
+
+#view-create>.rounded-4,
+#view-detail>.rounded-4,
+.review-form-card {
+    box-shadow: 0 12px 32px rgba(36, 21, 14, 0.08);
+    transition: box-shadow 0.3s ease;
+}
+
+#results-container button {
+    box-shadow: 0 4px 12px rgba(36, 21, 14, 0.05);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+#results-container button:hover {
+    transform: translateY(-2px) translateX(3px);
+    background-color: rgba(255, 255, 255, 0.72) !important;
+    box-shadow: 0 8px 20px rgba(36, 21, 14, 0.11);
+}
+
+/* Star picker hover bounce */
+#star-picker .star {
+    display: inline-block;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), text-shadow 0.2s ease;
+}
+
+#star-picker .star:hover {
+    transform: scale(1.25) translateY(-2px);
+    text-shadow: 0 4px 10px rgba(255, 193, 7, 0.45);
+}
+
+/* card stop */
+.card {
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-img-top {
+    transition: transform 0.4s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-up {
+    animation: rise 0.8s ease-out both;
+}
+
+@keyframes from-left {
+    from {
+        opacity: 0;
+        transform: translateX(-120px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes from-right {
+    from {
+        opacity: 0;
+        transform: translateX(120px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-left {
+    animation: from-left linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+}
+
+.slide-right {
+    animation: from-right linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+}
+
+main {
+    overflow-x: clip;
+}
+
+/* Reservation page stylesheet: Reviews-only marquee styles removed. */
+
+/* Reduced motion accessibility rule */
+@media (prefers-reduced-motion: reduce) {
+
+    .fade-up,
+    .slide-left,
+    .slide-right,
+    .reviews-marquee-track {
+        animation: none;
+    }
+
+    .reviews-marquee-track {
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .review-slide {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    .card,
+    .card-img-top,
+    .review-slide,
+    .btn-primary,
+    .btn-outline-primary,
+    .form-control,
+    .form-select,
+    #results-container button,
+    #star-picker .star {
+        transition: none;
+    }
+}
+
+/* =====================================================
+   BRAMLEY YARD - HOMEPAGE HEADER
+===================================================== */
+
+header.navbar {
+    width: 100%;
+    height: 80px;
+    background-color: var(--brand-espresso);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+header.navbar .logo {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--brand-cream);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+header.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+header.navbar nav a {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--brand-cream);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+header.navbar nav a:hover,
+header.navbar nav a.active,
+header.navbar nav a[aria-current="page"] {
+    color: var(--brand-accent);
+}
+
+header.navbar nav a.active,
+header.navbar nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* =====================================================
+   BRAMLEY YARD - HOMEPAGE FOOTER
+===================================================== */
+
+.footer {
+    width: 100%;
+    min-height: 145px;
+    background-color: var(--brand-espresso);
+    color: var(--brand-cream);
+    display: grid;
+    grid-template-columns: 1.1fr 1.5fr 1fr 0.8fr;
+    align-items: center;
+    padding: 25px 5%;
+    box-sizing: border-box;
+}
+
+.footer-logo {
+    padding-right: 20px;
+}
+
+.footer-logo a {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-style: italic;
+    color: var(--brand-cream);
+    text-decoration: none;
+}
+
+.footer-column {
+    min-height: 85px;
+    padding: 0 20px;
+    border-left: 1px solid rgba(220, 203, 179, 0.5);
+}
+
+.footer-column h3 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--brand-cream);
+    margin: 0 0 8px;
+}
+
+.footer-column p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--brand-cream);
+    margin: 0 0 2px;
+}
+
+.footer-column p i {
+    width: 18px;
+    min-width: 18px;
+    font-size: 17px;
+    text-align: center;
+    color: var(--brand-cream);
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    color: var(--brand-cream);
+    text-decoration: none;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.social-links a:hover {
+    color: var(--brand-accent);
+}
+
+/* =====================================================
+   RESPONSIVE HEADER AND FOOTER
+===================================================== */
+
+@media (max-width: 950px) {
+    header.navbar nav {
+        gap: 15px;
+    }
+
+    header.navbar nav a {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 750px) {
+    .footer {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        padding: 30px 6%;
+    }
+
+    .footer-column {
+        padding: 0 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    header.navbar {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px 5%;
+    }
+
+    header.navbar nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 450px) {
+    .footer {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-logo {
+        padding: 0 0 15px;
+    }
+
+    .footer-column {
+        border-left: none;
+        border-top: 1px solid rgba(220, 203, 179, 0.4);
+        padding: 15px 0 0;
+    }
+}
+
+
+/* =====================================================
+   RESERVATION PAGE LAYOUT
+===================================================== */
+
+body.d-flex.flex-column.min-vh-100 {
+    min-height: 100vh;
+}
+
+body.d-flex.flex-column.min-vh-100 > main {
+    flex: 1 0 auto;
+}
+
+body.d-flex.flex-column.min-vh-100 > .footer {
+    flex-shrink: 0;
+}
+
+/* Keep reservation form controls consistent with the Bramley Yard palette. */
+.form-control,
+.form-select {
+    color: var(--brand-charcoal);
+    border-color: rgba(98, 71, 55, 0.3);
+    background-color: #fffaf4;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--brand-accent);
+    background-color: #fffaf4;
+}
+
+::selection {
+    color: var(--brand-cream);
+    background: var(--brand-mocha);
+}
+/* CENTRE FOOTER LOGO ON MOBILE */
+
+@media (max-width: 450px) {
+
+    .footer-logo {
+        text-align: center;
+        padding: 0 0 15px;
+    }
+
+    .footer-logo a {
+        display: inline-block;
+    }
+
+}
+
+/* =================================
+   BRAMLEY YARD - MOBILE NAVIGATION
+   REVIEWS PAGE
+================================= */
+
+.menu-toggle {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+
+    header.navbar {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 6%;
+        min-height: 75px;
+        height: auto;
+        background-color: #24150E;
+        box-sizing: border-box;
+    }
+
+    header.navbar .logo {
+        font-family: "EB Garamond", Georgia, serif;
+        font-size: 30px;
+        font-style: italic;
+        color: #F5EFE5;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: #F5EFE5;
+        font-size: 30px;
+        cursor: pointer;
+        z-index: 1001;
+    }
+
+    header.navbar nav.main-nav {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #24150E;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0;
+        z-index: 1000;
+
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+            max-height 0.8s ease,
+            opacity 0.5s ease,
+            visibility 0.8s ease;
+    }
+
+    header.navbar nav.main-nav.show {
+        max-height: 600px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    header.navbar nav.main-nav a {
+        display: block;
+        width: 100%;
+        padding: 18px;
+        text-align: center;
+        color: #F5EFE5;
+        border-bottom: 1px solid #A8845B;
+        text-decoration: none;
+        box-sizing: border-box;
+    }
+
+    header.navbar nav.main-nav a:hover {
+        color: #A8845B;
+    }
+
+    header.navbar nav.main-nav a.active {
+        color: #F5EFE5;
+    }
+}
+
+/* =================================
+   RESERVATION - MOBILE NAVIGATION
+================================= */
+
+.menu-toggle {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+
+    header.navbar {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 6%;
+        min-height: 75px;
+        height: auto;
+        background-color: #24150E;
+        box-sizing: border-box;
+    }
+
+    header.navbar .logo {
+        font-family: "EB Garamond", Georgia, serif;
+        font-size: 30px;
+        font-style: italic;
+        color: #F5EFE5;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: #F5EFE5;
+        font-size: 30px;
+        cursor: pointer;
+        z-index: 1001;
+    }
+
+    header.navbar nav.main-nav {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #24150E;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0;
+        z-index: 1000;
+
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+            max-height 0.8s ease,
+            opacity 0.5s ease,
+            visibility 0.8s ease;
+    }
+
+    header.navbar nav.main-nav.show {
+        max-height: 600px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    header.navbar nav.main-nav a {
+        display: block;
+        width: 100%;
+        padding: 18px;
+        text-align: center;
+        color: #F5EFE5;
+        border-bottom: 1px solid #A8845B;
+        text-decoration: none;
+        box-sizing: border-box;
+    }
+
+    header.navbar nav.main-nav a:hover {
+        color: #A8845B;
+    }
+
+    header.navbar nav.main-nav a.active {
+        color: #F5EFE5;
+    }
+}

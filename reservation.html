@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bramley Yard | Reservation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,600;0,700;1,400;1,600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap">
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="style3.css" rel="stylesheet">
+</head>
+
+<style>
+
+    /* 1. 输入框与下拉框 */
+    #reservation-form .form-control,
+    #reservation-form .form-select,
+    #view-detail .form-control,
+    #view-detail .form-select {
+        transition: all 0.25s ease;
+    }
+
+    #reservation-form .form-control:focus,
+    #reservation-form .form-select:focus,
+    #view-detail .form-control:focus,
+    #view-detail .form-select:focus {
+        background-color: rgba(255, 255, 255, 0.85) !important;
+        box-shadow: 0 0 0 3px rgba(168, 132, 91, 0.28);
+        transform: translateY(-1px);
+    }
+
+    /* 2. List of results：悬浮阴影*/
+    #results-container button {
+        box-shadow: 0 4px 12px rgba(36, 21, 14, 0.05);
+        transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+
+    #results-container button:hover {
+        transform: translateY(-2px) translateX(3px);
+        background-color: rgba(255, 255, 255, 0.72) !important;
+        box-shadow: 0 8px 20px rgba(36, 21, 14, 0.11);
+    }
+
+    /* 3. button微交互：shadow */
+    #view-create .btn,
+    #view-results .btn-sm,
+    #view-detail .btn-outline-primary,
+    #view-detail .btn-outline-secondary {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #view-create .btn:hover,
+    #view-results .btn-sm:hover,
+    #view-detail .btn-outline-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 14px rgba(36, 21, 14, 0.14);
+    }
+
+    /* 4. 文字入场淡入上滑动画 */
+    @keyframes heroFadeSlide {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    #hero-banner .fade-up {
+        animation: heroFadeSlide 0.7s ease-out forwards;
+    }
+</style>
+
+<body class="d-flex flex-column min-vh-100">
+
+   
+<!-- NAVIGATION BAR -->
+<header class="navbar">
+
+    <a href="index.html" class="logo">Bramley Yard</a>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="reservation.html" class="active">Reservation</a>
+    </nav>
+
+</header>
+
+
+    <!-- Full-width Hero Banner (visible on form view only) -->
+    <header id="hero-banner" class="position-relative w-100 overflow-hidden" style="background-color: #E8DEC9;">
+        <img src="images/sunlit-bramley-reservation.jpg" class="w-100 d-block"
+            style="height: 260px; object-fit: cover; object-position: center; opacity: 0.72;"
+            alt="Sunlit Bramley Yard Café table setting for reservation">
+        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-start pt-4 pt-md-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 fade-up">
+                        <h1 class="display-5 fw-bold fst-italic mb-1" style="color: #24150E;">Schedule a call</h1>
+                        <p class="mb-0 fw-semibold small" style="color: #24150E;">A basic contact form with some
+                            common field types. All fields should be mandatory.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5 flex-grow-1">
+        <div class="row">
+            <div class="col-12 col-lg-8 offset-lg-2">
+
+                <section id="view-create">
+                    <div class="p-4 p-md-5 rounded-4"
+                        style="background-color: rgba(255, 255, 255, 0.35); border: 1px solid #DFD3C3;">
+                        <form id="reservation-form" novalidate>
+                            <div class="mb-3">
+                                <label for="res-name" class="form-label small fw-bold" style="color: #8C6A4A;">Your
+                                    name</label>
+                                <input type="text" class="form-control border-0 py-2"
+                                    style="background-color: rgba(226, 215, 200, 0.55);" id="res-name"
+                                    placeholder="e.g. Jia Ying" required minlength="2">
+                                <div class="invalid-feedback">Please type your name.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="res-interest" class="form-label small fw-bold" style="color: #8C6A4A;">What
+                                    are you interested in?</label>
+                                <select class="form-select border-0 py-2"
+                                    style="background-color: rgba(226, 215, 200, 0.55);" id="res-interest" required>
+                                    <option value="">Please select ...</option>
+                                    <option>Table Reservation</option>
+                                    <option>Private Event / Catering</option>
+                                    <option>Menu &amp; Dietary Inquiry</option>
+                                    <option>Prototyping</option>
+                                    <option>Feedback &amp; General</option>
+                                </select>
+                                <div class="invalid-feedback">Please select what you are interested in.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="res-message" class="form-label small fw-bold" style="color: #8C6A4A;">Your
+                                    message</label>
+                                <textarea class="form-control border-0"
+                                    style="background-color: rgba(226, 215, 200, 0.55);" id="res-message" rows="3"
+                                    placeholder="Write your message..." required minlength="5"></textarea>
+                                <div class="invalid-feedback">Please write at least 5 characters.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="res-email" class="form-label small fw-bold" style="color: #8C6A4A;">Your
+                                    email</label>
+                                <input type="email" class="form-control border-0 py-2"
+                                    style="background-color: rgba(226, 215, 200, 0.55);" id="res-email"
+                                    placeholder="name@example.com" required>
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="res-phone" class="form-label small fw-bold" style="color: #8C6A4A;">Your
+                                    phone number</label>
+                                <input type="tel" class="form-control border-0 py-2"
+                                    style="background-color: rgba(226, 215, 200, 0.55);" id="res-phone"
+                                    placeholder="012-3456789" pattern="01[0-9]-?[0-9]{7,8}" required>
+                                <div class="invalid-feedback">Please enter a valid mobile number (e.g. 012-3456789).
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold" style="color: #8C6A4A;">Preferred time for
+                                    call</label>
+                                <div class="row g-2">
+                                    <div class="col-12 col-sm-6">
+                                        <input type="date" class="form-control py-2"
+                                            style="background-color: transparent; border-color: #D5C7B6;" id="res-date"
+                                            required>
+                                        <div class="invalid-feedback">Please choose a date.</div>
+                                    </div>
+                                    <div class="col-12 col-sm-6">
+                                        <input type="time" class="form-control py-2"
+                                            style="background-color: transparent; border-color: #D5C7B6;" id="res-time"
+                                            required>
+                                        <div class="invalid-feedback">Please choose a time.</div>
+                                    </div>
+                                </div>
+                                <small class="text-body-secondary d-block mt-1">We'll try and match your chosen time,
+                                    but will get in touch if we need to reschedule.</small>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center pt-2">
+                                <button type="submit" class="btn btn-primary px-4" data-bs-toggle="tooltip"
+                                    data-bs-title="Submit your call request">Submit</button>
+                                <button type="button" class="btn btn-outline-primary px-3" id="btn-to-results">View
+                                    results</button>
+                            </div>
+                        </form>
+
+                        <div id="res-thanks"
+                            class="alert d-none mt-4 text-white justify-content-between align-items-center"
+                            style="background-color: #8C6A4A;" role="alert">
+                            <span><strong>Thank you!</strong> Your request has been submitted.</span>
+                            <button type="button" class="btn-close btn-close-white" aria-label="Close"
+                                onclick="document.getElementById('res-thanks').classList.add('d-none')"></button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-results" class="d-none">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div>
+                            <h2 class="display-5 fw-bold fst-italic mb-2">List of results</h2>
+                            <p class="small text-body-secondary mb-0">Results could take many forms, from lists to card
+                                or tile menus to tables, and could depict values in a range of formats (text, image,
+                                icon, colours etc).</p>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-primary ms-3 text-nowrap"
+                            id="btn-back-form">&larr; Back to form</button>
+                    </div>
+
+                    <div id="results-container" class="d-flex flex-column gap-2 mb-3"></div>
+                    <p class="small fw-semibold" style="color: #8C6A4A;" id="results-total">Total 10 / Load more...</p>
+                </section>
+
+                <section id="view-detail" class="d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="display-5 fw-bold fst-italic mb-0" id="detail-received">Received: 3 August, 10:07am
+                        </h2>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-back-list">&larr; Back to
+                            list</button>
+                    </div>
+
+                    <div class="p-4 p-md-5 rounded-4"
+                        style="background-color: rgba(255, 255, 255, 0.35); border: 1px solid #DFD3C3;">
+                        <input type="hidden" id="detail-index">
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold" style="color: #8C6A4A;">Preferred time for
+                                call</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <input type="date" class="form-control py-2"
+                                        style="background-color: transparent; border-color: #D5C7B6;" id="detail-date"
+                                        disabled>
+                                </div>
+                                <div class="col-6">
+                                    <input type="time" class="form-control py-2"
+                                        style="background-color: transparent; border-color: #D5C7B6;" id="detail-time"
+                                        disabled>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold" style="color: #8C6A4A;">Your name</label>
+                            <input type="text" class="form-control border-0 py-2"
+                                style="background-color: rgba(226, 215, 200, 0.45);" id="detail-name" disabled>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold" style="color: #8C6A4A;">What are you interested
+                                in?</label>
+                            <select class="form-select border-0 py-2"
+                                style="background-color: rgba(226, 215, 200, 0.45);" id="detail-interest" disabled>
+                                <option>Table Reservation</option>
+                                <option>Private Event / Catering</option>
+                                <option>Menu &amp; Dietary Inquiry</option>
+                                <option>Prototyping</option>
+                                <option>Feedback &amp; General</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold" style="color: #8C6A4A;">Your message</label>
+                            <textarea class="form-control border-0" style="background-color: rgba(226, 215, 200, 0.45);"
+                                id="detail-message" rows="2" disabled></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold" style="color: #8C6A4A;">Your email</label>
+                            <input type="email" class="form-control border-0 py-2"
+                                style="background-color: rgba(226, 215, 200, 0.45);" id="detail-email" disabled>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold" style="color: #8C6A4A;">Your phone number</label>
+                            <input type="tel" class="form-control border-0 py-2"
+                                style="background-color: rgba(226, 215, 200, 0.45);" id="detail-phone" disabled>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center pt-2">
+                            <div>
+                                <button type="button" class="btn btn-outline-primary px-3" id="btn-edit-mode">Edit
+                                    submission</button>
+                                <button type="button" class="btn btn-outline-primary px-4 d-none"
+                                    id="btn-save-mode">Close</button>
+                            </div>
+                            <button type="button" class="btn btn-link text-decoration-none fw-semibold"
+                                style="color: #8C6A4A;" id="btn-delete-link" data-bs-toggle="modal"
+                                data-bs-target="#deleteConfirmModal">Delete?</button>
+                        </div>
+
+                        <div id="edit-saved-toast" class="alert d-none mt-3 text-white"
+                            style="background-color: #8C6A4A;" role="alert">
+                            Changes saved!
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content p-3 text-center border-0 shadow"
+                style="background-color: var(--brand-card); border-radius: 12px;">
+                <div class="modal-body">
+                    <p class="fw-bold mb-3" style="color: #24150E;">Are you sure? Deleting an entry cannot be undone.
+                    </p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-sm btn-light px-3" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-sm btn-primary px-3" id="btn-confirm-delete">Delete
+                            anyway!</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOMEPAGE-STYLE FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <a href="index.html">Bramley Yard</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Contact Us</h3>
+            <p><i class="bi bi-geo-alt"></i>No. 8, Jalan Kerinchi, Bangsar, 59200 Kuala Lumpur</p>
+            <p><i class="bi bi-telephone"></i>+60 1-234 5678</p>
+            <p><i class="bi bi-envelope"></i>bramleyyard@gmail.com</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Opening Hours</h3>
+            <p>Mon - Fri: 8:00 AM - 10:00 PM</p>
+            <p>Sat - Sun: 9:00 AM - 11:00 PM</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Follow Us</h3>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+    <script src="script3.js"></script>
+
+</body>
+
+</html>
